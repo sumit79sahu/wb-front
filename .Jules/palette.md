@@ -1,0 +1,3 @@
+## 2025-05-14 - Navigation Accessibility & Tooltips
+**Learning:** Icon-only navigation buttons (like sidebar toggles) and collapsed sidebar items require explicit Tooltips and ARIA labels to ensure clarity for all users. In Next.js client components, prefer `router.push()` over `redirect()` for event-driven navigation to avoid server-side redirection errors in client context.
+**Action:** Always wrap icon-only triggers in an Ant Design `Tooltip` and provide a descriptive `aria-label`. Ensure custom interactive `Flex` or `div` elements have `role="button"`, `tabIndex={0}`, and keyboard event handlers.
