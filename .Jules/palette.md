@@ -1,0 +1,3 @@
+## 2025-05-14 - Enhanced Sidebar Clarity and Accessibility
+**Learning:** Icon-only buttons in a collapsed sidebar or navigation bar lack context and accessibility labels, making the interface "silent" and confusing for both sighted and screen-reader users. Providing immediate feedback via tooltips and clear ARIA labels for these state-toggles and navigation items is essential for a "calm and predictable" UX.
+**Action:** Always wrap icon-only navigation elements in Ant Design `Tooltip` components and provide descriptive `aria-label` attributes. Ensure tooltips for sidebar items are shown conditionally only when labels are hidden (collapsed state).
