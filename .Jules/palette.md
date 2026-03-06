@@ -1,0 +1,3 @@
+## 2025-03-06 - Enhancing Navigation Accessibility and Typo Fix
+**Learning:** Found a typo in a client directive (`"user client"`) which breaks client-side functionality. Also identified that icon-only buttons lacked tooltips and proper ARIA labels, and custom dropdown triggers were not keyboard accessible.
+**Action:** Always verify client directives are correctly spelled. Use Ant Design `Tooltip` and `aria-label` for icon-only buttons. Ensure custom interactive elements have proper ARIA roles, `tabIndex`, and keyboard event handlers. Use Ant Design's `onClick` prop for menu items instead of nested buttons.
