@@ -1,0 +1,3 @@
+## 2026-03-11 - Navigation Accessibility and Polish
+**Learning:** Adding ARIA labels and tooltips to icon-only buttons (like sidebar toggles) significantly improves accessibility and provides immediate context for users, especially in collapsed states. Conditional tooltips prevent redundancy when labels are already visible. Fixes for typos in client directives ("user client" -> "use client") are critical for functionality.
+**Action:** Always ensure interactive elements without text have descriptive ARIA labels and accompanying tooltips. Check client-side directives for typos to ensure React hooks function as expected.
