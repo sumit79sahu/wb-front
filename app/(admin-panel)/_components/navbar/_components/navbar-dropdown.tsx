@@ -1,4 +1,4 @@
-"user client";
+"use client";
 import { ENDPOINTS } from "@/constants/endpoints";
 import { useAppDispatch, useAppSelector } from "@/lib/hook";
 import { loggedUser } from "@/lib/slices/user.slice";
@@ -53,6 +53,15 @@ const NavbarDropdown = () => {
         justify="center"
         gap={15}
         className="!bg-[#136ae317] !w-fit  !px-[6px] rounded-full cursor-pointer "
+        role="button"
+        aria-label="User settings"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.currentTarget.click();
+          }
+        }}
       >
         <Avatar
           style={{ background: "#FDDA0D" }}
