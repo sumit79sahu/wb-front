@@ -1,0 +1,3 @@
+## 2025-05-14 - Accessibility & Micro-UX Polish in Navigation
+**Learning:** Tooltips and ARIA labels are essential for icon-only buttons, especially in collapsed sidebars where visual labels are hidden. Conditional tooltips (e.g., using `undefined` for `title` in Ant Design) allow for clean implementations that only appear when needed. Focus indicators (`focus-visible`) are critical for keyboard navigation parity.
+**Action:** Always ensure icon-only buttons have an `aria-label` and consider conditional tooltips if the label is sometimes hidden. Implement `focus-visible` styles for all custom interactive elements.
