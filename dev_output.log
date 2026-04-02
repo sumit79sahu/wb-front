@@ -1,0 +1,12 @@
+
+> wb@0.1.0 dev /app
+> next dev
+
+▲ Next.js 16.2.2 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.0.2:3000
+✓ Ready in 673ms
+
+ GET / 200 in 1852ms (next.js: 227ms, proxy.ts: 545ms, application-code: 1080ms)
+[browser] Image with src "/_next/static/media/logo.10yg4._9wgt5j.png" was detected as the Largest Contentful Paint (LCP). Please add the `loading="eager"` property if this image is above the fold.
+Read more: https://nextjs.org/docs/app/api-reference/components/image#loading
