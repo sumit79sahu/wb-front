@@ -1,0 +1,3 @@
+## 2025-05-15 - [Accessible Navigation and Visual Transitions]
+**Learning:** Icon-only buttons and custom interactive elements (like `Flex` containers used as triggers) often lack proper ARIA labels and keyboard focus indicators, making them inaccessible to screen readers and keyboard-only users. Additionally, abrupt state changes in sidebars can feel jarring without CSS transitions.
+**Action:** Always provide `aria-label`, `role="button"`, and `tabIndex={0}` to custom interactive elements, and implement `onKeyDown` handlers for keyboard support. Use Tailwind's `focus-visible` utilities to ensure focus visibility and `transition-all` for smoother UX.
