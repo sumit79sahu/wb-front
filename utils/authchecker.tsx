@@ -7,12 +7,13 @@ const AuthChecker = ({
   permission,
 }: {
   children: JSX.Element;
-  permission: string;
+  permission: string | string[];
 }) => {
   const { user } = useAppSelector((store) => store.user);
-  return (
-    <>{user && user?.permissions?.includes(permission) ? children : <></>}</>
-  );
+  const hasPermission = Array.isArray(permission)
+    ? permission.some((p) => user?.permissions?.includes(p))
+    : user?.permissions?.includes(permission);
+  return <>{user && hasPermission ? children : <></>}</>;
 };
 
 export default AuthChecker;
