@@ -1,4 +1,4 @@
-"user client";
+"use client";
 import { ENDPOINTS } from "@/constants/endpoints";
 import { useAppDispatch, useAppSelector } from "@/lib/hook";
 import { loggedUser } from "@/lib/slices/user.slice";
@@ -40,6 +40,17 @@ const NavbarDropdown = () => {
     },
   ];
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      // Dropdown trigger works with click, and for custom triggers we might need to simulate it
+      // or let Ant Design handle it if it's already accessible.
+      // Since it's a custom Flex trigger, we should ensure it can be triggered.
+      const target = e.currentTarget as HTMLElement;
+      target.click();
+    }
+  };
+
   return (
     <Dropdown
       className="border"
@@ -52,7 +63,11 @@ const NavbarDropdown = () => {
         align="center"
         justify="center"
         gap={15}
-        className="!bg-[#136ae317] !w-fit  !px-[6px] rounded-full cursor-pointer "
+        role="button"
+        tabIndex={0}
+        aria-label="User menu"
+        onKeyDown={handleKeyDown}
+        className="!bg-[#136ae317] !w-fit  !px-[6px] rounded-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#0096FF]"
       >
         <Avatar
           style={{ background: "#FDDA0D" }}
