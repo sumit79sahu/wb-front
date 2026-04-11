@@ -22,6 +22,7 @@ const Navbar = ({
         <Activity mode={collapsed ? "visible" : "hidden"}>
           <Button
             onClick={() => expandFn()}
+            aria-label="Expand sidebar"
             icon={
               <IconLayoutSidebarRightCollapse
                 size={22}
@@ -29,7 +30,7 @@ const Navbar = ({
                 className="!mt-[4px]"
               />
             }
-            className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none"
+            className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none focus-visible:ring-2 focus-visible:ring-[#0096FF] focus-visible:outline-none transition-colors duration-200"
           />
         </Activity>
       </Flex>
