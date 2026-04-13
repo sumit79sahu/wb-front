@@ -4,7 +4,7 @@ import {
   IconLayoutSidebarLeftCollapse,
   IconX,
 } from "@tabler/icons-react";
-import { Button, Drawer, Flex } from "antd";
+import { Button, Drawer, Flex, Tooltip } from "antd";
 import { Activity, Dispatch, SetStateAction, useState } from "react";
 import logo from "@/public/logo.png";
 import Image from "next/image";
@@ -29,7 +29,7 @@ const Sidebar = ({
   return (
     <>
       <div
-        className={`border-r border-gray-300 hidden md:block  h-[100svh] sticky bottom-0 top-0   ${
+        className={`border-r border-gray-300 hidden md:block h-[100svh] sticky bottom-0 top-0 transition-all duration-300 ${
           collapsed ? "!min-w-[80px]" : "!min-w-[250px]"
         }`}
       >
@@ -48,17 +48,20 @@ const Sidebar = ({
             className="!px-[5px]"
           />
           <Activity mode={collapsed ? "hidden" : "visible"}>
-            <Button
-              onClick={expandFn}
-              icon={
-                <IconLayoutSidebarLeftCollapse
-                  size={22}
-                  color="#0096FF"
-                  className="!mt-[4px]"
-                />
-              }
-              className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none"
-            />
+            <Tooltip title="Collapse sidebar" placement="right">
+              <Button
+                onClick={expandFn}
+                aria-label="Collapse sidebar"
+                icon={
+                  <IconLayoutSidebarLeftCollapse
+                    size={22}
+                    color="#0096FF"
+                    className="!mt-[4px]"
+                  />
+                }
+                className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none"
+              />
+            </Tooltip>
           </Activity>
         </Flex>
         <SidebarItem collapsed={collapsed} drawer={false} />
@@ -112,20 +115,25 @@ const SidebarItem = ({
             <React.Fragment key={key}>
               {permissions.some((item) => user?.permissions?.includes(item)) ? (
                 <React.Fragment>
-                  <button
-                    key={key}
-                    onClick={() =>
-                      setSubMenu((pre) => {
-                        if (pre === label) return null;
-                        return label;
-                      })
-                    }
-                    className={`!flex items-center justify-between w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
-                      collapsed && !drawer
-                        ? "justify-center"
-                        : "pl-[13px] pr-[15px]"
-                    } py-[10px]`}
+                  <Tooltip
+                    title={collapsed && !drawer ? label : null}
+                    placement="right"
                   >
+                    <button
+                      key={key}
+                      aria-label={label}
+                      onClick={() =>
+                        setSubMenu((pre) => {
+                          if (pre === label) return null;
+                          return label;
+                        })
+                      }
+                      className={`!flex items-center justify-between w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0096FF] ${
+                        collapsed && !drawer
+                          ? "justify-center"
+                          : "pl-[13px] pr-[15px]"
+                      } py-[10px]`}
+                    >
                     <Flex gap={10}>
                       {MENU_ICON[label]}
                       {collapsed && !drawer ? "" : label}
@@ -137,7 +145,8 @@ const SidebarItem = ({
                     ) : (
                       <IconChevronDown size={16} className="mt-[2px]" />
                     )}
-                  </button>
+                    </button>
+                  </Tooltip>
                   <Activity mode={subMenu === label ? "visible" : "hidden"}>
                     {collapsed && !drawer ? (
                       <div className="relative" key={key}>
@@ -158,8 +167,9 @@ const SidebarItem = ({
                       children.map(({ label, key, path, permission }) => (
                         <AuthChecker key={key} permission={permission}>
                           <button
+                            aria-label={label}
                             onClick={() => redirect(path)}
-                            className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
+                            className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0096FF] ${
                               collapsed && !drawer
                                 ? "justify-center"
                                 : "px-[40px]"
@@ -181,15 +191,21 @@ const SidebarItem = ({
         }
         return (
           <AuthChecker key={label} permission={permissions}>
-            <button
-              className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
-                collapsed && !drawer ? "justify-center" : "px-[13px]"
-              } py-[10px]`}
-              onClick={() => redirect(path)}
+            <Tooltip
+              title={collapsed && !drawer ? label : null}
+              placement="right"
             >
+              <button
+                aria-label={label}
+                className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-[#0096FF] ${
+                  collapsed && !drawer ? "justify-center" : "px-[13px]"
+                } py-[10px]`}
+                onClick={() => redirect(path)}
+              >
               {MENU_ICON[label]}
               {collapsed && !drawer ? "" : label}
-            </button>
+              </button>
+            </Tooltip>
           </AuthChecker>
         );
       })}
