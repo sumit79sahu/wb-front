@@ -148,7 +148,7 @@ const Permissions = ({
                             form.setFieldValue(
                               "permissions",
                               p.filter(
-                                (id) => !modulePermissionIds.includes(id),
+                                (id: string) => !modulePermissionIds.includes(id),
                               ),
                             );
                           } else {
