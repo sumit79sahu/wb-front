@@ -14,7 +14,7 @@ const Navbar = ({
     <Flex
       align="center"
       justify="space-between"
-      className={`border-b  w-full border-gray-300  !py-[9.8px] 2xl:!py-[9.7px] !px-[20px] bg-white sticky top-0 z-[100] ${
+      className={`border-b w-full border-gray-300 !py-[9.8px] 2xl:!py-[9.7px] !px-[20px] bg-white sticky top-0 z-[100] ${
         collapsed ? "justify-between" : "justify-end"
       }`}
     >
@@ -22,6 +22,7 @@ const Navbar = ({
         <Activity mode={collapsed ? "visible" : "hidden"}>
           <Button
             onClick={() => expandFn()}
+            aria-label="Expand sidebar"
             icon={
               <IconLayoutSidebarRightCollapse
                 size={22}
