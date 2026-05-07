@@ -1,4 +1,4 @@
-"user client";
+"use client";
 import { ENDPOINTS } from "@/constants/endpoints";
 import { useAppDispatch, useAppSelector } from "@/lib/hook";
 import { loggedUser } from "@/lib/slices/user.slice";
@@ -59,7 +59,7 @@ const NavbarDropdown = () => {
           size={"default"}
           className="!mt-[5px] !mb-[6px]"
         >
-          {user?.first_name.charAt(0)?.toUpperCase()}
+          {user?.first_name?.charAt(0)?.toUpperCase()}
         </Avatar>
         <IconSettings size={24} color="#0096FF" />
       </Flex>
