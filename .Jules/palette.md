@@ -1,0 +1,3 @@
+## 2025-05-10 - Sidebar micro-UX and Accessibility
+**Learning:** Collapsed sidebars often suffer from "mystery icon" friction where users can't identify navigation items. Providing Ant Design Tooltips specifically in the collapsed state restores context without consuming space. Smooth transitions on width (using fixed width instead of min-width) significantly improve the perceived quality of the interface. Icon-only toggles MUST have aria-labels to meet accessibility standards.
+**Action:** Always wrap collapsed sidebar items in Tooltips. Use 'w-[px]' classes with 'transition-all' for fluid sidebar resizing. Ensure all toggle buttons have descriptive 'aria-label' attributes.
