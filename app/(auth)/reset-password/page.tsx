@@ -2,12 +2,12 @@
 
 import { postRequest } from "@/utils/request";
 import { Button, Flex, Form, Input, message, Spin } from "antd";
-import React, { startTransition, useActionState } from "react";
+import React, { startTransition, useActionState, Suspense } from "react";
 import { redirect, useSearchParams } from "next/navigation";
 import { ENDPOINTS } from "@/constants/endpoints";
 import Image from "next/image";
 import logo from "@/public/logo.png";
-const ResetPassword = () => {
+const ResetPasswordForm = () => {
   const search = useSearchParams();
   const [, resetPassword, isLoading] = useActionState(
     async (
@@ -81,6 +81,14 @@ const ResetPassword = () => {
         </Form>
       </Spin>
     </>
+  );
+};
+
+const ResetPassword = () => {
+  return (
+    <Suspense>
+      <ResetPasswordForm />
+    </Suspense>
   );
 };
 
