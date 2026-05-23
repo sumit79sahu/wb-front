@@ -2,7 +2,7 @@
 
 import { postRequest } from "@/utils/request";
 import { Button, Flex, Form, Input, message, Spin } from "antd";
-import React, { startTransition, useActionState } from "react";
+import React, { startTransition, useActionState, Suspense } from "react";
 import { redirect, useSearchParams } from "next/navigation";
 import { ENDPOINTS } from "@/constants/endpoints";
 import Image from "next/image";
@@ -84,4 +84,12 @@ const ResetPassword = () => {
   );
 };
 
-export default ResetPassword;
+const ResetPasswordWrapper = () => {
+  return (
+    <Suspense fallback={<Spin />}>
+      <ResetPassword />
+    </Suspense>
+  );
+};
+
+export default ResetPasswordWrapper;
