@@ -130,9 +130,9 @@ const Permissions = ({
               </Form.Item>
 
               {Object.entries(permissions).map(([module, perms]) => {
-                const modulePermissionIds = perms.map((p) => p._id);
+                const modulePermissionIds = perms.map((p: { _id: string }) => p._id);
 
-                const isAllSelected = modulePermissionIds.every((id) =>
+                const isAllSelected = modulePermissionIds.every((id: string) =>
                   p.includes(id),
                 );
 
@@ -148,7 +148,7 @@ const Permissions = ({
                             form.setFieldValue(
                               "permissions",
                               p.filter(
-                                (id) => !modulePermissionIds.includes(id),
+                                (id: string) => !modulePermissionIds.includes(id),
                               ),
                             );
                           } else {
