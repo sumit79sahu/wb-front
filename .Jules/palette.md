@@ -1,0 +1,3 @@
+## 2025-05-15 - Sidebar Accessibility and Tooltips
+**Learning:** Icon-only navigation items in a collapsed sidebar significantly hinder usability for non-power users who may not recognize the icons. Providing immediate context via tooltips and proper ARIA labels is essential. Using `focus-visible` ring styles ensures that keyboard users have a clear focus indicator without affecting the visual experience for mouse users.
+**Action:** Always wrap icon-only navigation buttons in tooltips and provide descriptive `aria-label` attributes. Use `focus-visible:ring` with the brand color for consistent and accessible focus states.
