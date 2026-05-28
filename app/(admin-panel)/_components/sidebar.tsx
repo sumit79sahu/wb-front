@@ -102,15 +102,15 @@ const SidebarItem = ({
   collapsed: boolean;
   drawer: boolean;
 }) => {
-  const [subMenu, setSubMenu] = useState(null);
+  const [subMenu, setSubMenu] = useState<string | null>(null);
   const { user } = useAppSelector((store) => store.user);
   return (
     <Flex className="!px-[10px] !py-[30px] " gap={2} vertical>
-      {MENU.map(({ label, key, children, permissions }) => {
+      {MENU.map(({ label, key, children, permissions, path }: any) => {
         if (children && children.length) {
           return (
             <React.Fragment key={key}>
-              {permissions.some((item) => user?.permissions?.includes(item)) ? (
+              {(permissions as string[]).some((item: string) => (user as any)?.permissions?.includes(item)) ? (
                 <React.Fragment>
                   <button
                     key={key}
@@ -127,7 +127,7 @@ const SidebarItem = ({
                     } py-[10px]`}
                   >
                     <Flex gap={10}>
-                      {MENU_ICON[label]}
+                      {(MENU_ICON as any)[label]}
                       {collapsed && !drawer ? "" : label}
                     </Flex>
                     {collapsed && !drawer ? (
@@ -142,7 +142,7 @@ const SidebarItem = ({
                     {collapsed && !drawer ? (
                       <div className="relative" key={key}>
                         <div className="absolute top-[-40px] left-full ml-5 px-[2px] py-[2px] w-36 bg-white rounded-md shadow-lg  font-medium  z-50">
-                          {children.map(({ label, key, path, permission }) => (
+                          {(children as any[]).map(({ label, key, path, permission }) => (
                             <AuthChecker permission={permission} key={key}>
                               <button
                                 className="w-full text-left px-3 py-[5px] text-sm hover:!bg-[#136ae317] rounded-md"
@@ -155,7 +155,7 @@ const SidebarItem = ({
                         </div>
                       </div>
                     ) : (
-                      children.map(({ label, key, path, permission }) => (
+                      (children as any[]).map(({ label, key, path, permission }) => (
                         <AuthChecker key={key} permission={permission}>
                           <button
                             onClick={() => redirect(path)}
@@ -180,14 +180,14 @@ const SidebarItem = ({
           );
         }
         return (
-          <AuthChecker key={label} permission={permissions}>
+          <AuthChecker key={label} permission={permissions[0]}>
             <button
               className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
                 collapsed && !drawer ? "justify-center" : "px-[13px]"
               } py-[10px]`}
               onClick={() => redirect(path)}
             >
-              {MENU_ICON[label]}
+              {(MENU_ICON as any)[label]}
               {collapsed && !drawer ? "" : label}
             </button>
           </AuthChecker>

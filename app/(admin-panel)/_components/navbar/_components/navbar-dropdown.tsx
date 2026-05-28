@@ -1,4 +1,4 @@
-"user client";
+"use client";
 import { ENDPOINTS } from "@/constants/endpoints";
 import { useAppDispatch, useAppSelector } from "@/lib/hook";
 import { loggedUser } from "@/lib/slices/user.slice";
@@ -8,34 +8,34 @@ import { Avatar, Dropdown, Flex, message } from "antd";
 import type { MenuProps } from "antd";
 import { useRouter } from "next/navigation";
 
+interface User {
+  first_name: string;
+  last_name: string;
+  permissions: string[];
+}
+
 const NavbarDropdown = () => {
   const dispatch = useAppDispatch();
-  const { user } = useAppSelector((state) => state.user);
+  const { user } = useAppSelector((state) => state.user) as { user: User | null };
   const router = useRouter();
   const items: MenuProps["items"] = [
     {
       key: "3",
-      label: (
-        <button
-          className="bg-none "
-          onClick={async () => {
-            dispatch(loggedUser({ loading: true, user: null }));
-            const response = await getRequest({
-              endpoint: ENDPOINTS.logout,
-              credentials: "include",
-            });
-            if (response?.success) {
-              dispatch(loggedUser({ loading: false, user: null }));
-              message.success(response?.message);
-              router.push("/login");
-            } else {
-              message.error(response?.message);
-            }
-          }}
-        >
-          Logout
-        </button>
-      ),
+      label: "Logout",
+      onClick: async () => {
+        dispatch(loggedUser({ loading: true, user: null }));
+        const response = await getRequest({
+          endpoint: ENDPOINTS.logout,
+          credentials: "include",
+        });
+        if (response?.success) {
+          dispatch(loggedUser({ loading: false, user: null }));
+          message.success(response?.message);
+          router.push("/login");
+        } else {
+          message.error(response?.message);
+        }
+      },
       icon: <IconLogout size={20} />,
     },
   ];
@@ -46,20 +46,23 @@ const NavbarDropdown = () => {
       menu={{
         items: items,
       }}
-      trigger={["click"]}
+      trigger={["click", "hover"]}
     >
       <Flex
+        role="button"
+        tabIndex={0}
+        aria-label="User settings"
         align="center"
         justify="center"
         gap={15}
-        className="!bg-[#136ae317] !w-fit  !px-[6px] rounded-full cursor-pointer "
+        className="!bg-[#136ae317] !w-fit  !px-[6px] rounded-full cursor-pointer focus-visible:ring-2 focus-visible:ring-[#0096FF] outline-hidden transition-all"
       >
         <Avatar
           style={{ background: "#FDDA0D" }}
           size={"default"}
           className="!mt-[5px] !mb-[6px]"
         >
-          {user?.first_name.charAt(0)?.toUpperCase()}
+          {user?.first_name?.charAt(0)?.toUpperCase()}
         </Avatar>
         <IconSettings size={24} color="#0096FF" />
       </Flex>
