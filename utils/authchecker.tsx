@@ -11,7 +11,7 @@ const AuthChecker = ({
 }) => {
   const { user } = useAppSelector((store) => store.user);
   return (
-    <>{user && user?.permissions?.includes(permission) ? children : <></>}</>
+    <>{user && (user as any)?.permissions?.includes(permission) ? children : <></>}</>
   );
 };
 
