@@ -1,0 +1,3 @@
+## 2025-05-14 - Enhance Navbar Dropdown Accessibility and Visual Feedback
+**Learning:** Custom interactive triggers for Ant Design Dropdowns (like a Flex container) require explicit ARIA roles, labels, and keyboard event handlers (Enter/Space) to be fully accessible. Using the 'onClick' property of menu items is cleaner and more accessible than nesting buttons in 'label'.
+**Action:** Always add role="button", tabIndex={0}, aria-label, and onKeyDown handlers to custom dropdown triggers. Prefer the 'onClick' API for Dropdown items. Avoid changing the 'trigger' prop to include 'hover' if it was originally 'click' only, to prevent out-of-scope behavior changes.
