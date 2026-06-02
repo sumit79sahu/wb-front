@@ -1,0 +1,3 @@
+## 2026-06-02 - Enhanced Navigation Accessibility and Feedback
+**Learning:** Icon-only buttons (like sidebar toggles and user dropdowns) require explicit `aria-label` attributes and visible focus states (`focus-visible:ring`) to be accessible to screen readers and keyboard users. Conditional tooltips in collapsed sidebars provide necessary context without cluttering the UI in expanded mode.
+**Action:** Always include `aria-label`, `role="button"`, and `tabIndex={0}` for interactive custom components. Use Ant Design's `Tooltip` with `title={condition ? label : null}` for elegant conditional feedback.
