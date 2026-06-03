@@ -1,0 +1,3 @@
+## 2025-05-14 - Polished Sidebar Transitions and Accessibility
+**Learning:** Smooth width transitions in sidebars require synchronized animations for width, layout stability (via `shrink-0`), and controlled content visibility (using `opacity` and `overflow-hidden`) to prevent jarring layout shifts. Additionally, icon-only buttons in collapsed states require both ARIA labels for screen readers and Tooltips for visual users to maintain context.
+**Action:** When implementing resizable sidebars, always use `transition-all` with fixed width constraints (`w-[...] !min-w-[...]`). Apply `shrink-0` to icons/logos and `whitespace-nowrap` to labels. Ensure all interactive elements have `focus-visible` styles and appropriate ARIA labels.
