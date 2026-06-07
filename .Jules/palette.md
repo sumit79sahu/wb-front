@@ -1,0 +1,3 @@
+## 2026-06-07 - Navigation Polish & Accessibility
+**Learning:** Correcting compiler directives like `"use client"` is foundational for UX in Next.js. Accessibility (ARIA labels, keyboard support) and visual feedback (tooltips, focus rings) should be implemented together to create a cohesive, responsive experience. Custom triggers for Ant Design Dropdowns require explicit keyboard handlers to satisfy A11y standards.
+**Action:** Always verify Client Component directives. Combine ARIA labels with focus-visible styles for polished keyboard navigation. Use Tooltips on collapsed navigation icons to prevent "mystery meat" navigation.
