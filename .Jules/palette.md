@@ -1,0 +1,3 @@
+## 2025-05-14 - Sidebar Visual and Accessibility Polish
+**Learning:** Collapsed sidebars with icon-only buttons create a "mystery meat" navigation problem where users must guess the function of each icon. Smooth transitions between sidebar states (collapsed/expanded) reduce cognitive load by maintaining visual continuity.
+**Action:** Always provide Ant Design `Tooltip` components for icon-only buttons in collapsed sidebars. Use `transition-all` with both `w` and `!min-w` utilities in Tailwind to ensure smooth layout animations. Ensure all toggle buttons have explicit `aria-label` and `focus-visible` styles.
