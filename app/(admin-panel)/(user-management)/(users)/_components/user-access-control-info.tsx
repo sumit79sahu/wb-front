@@ -51,7 +51,7 @@ const UserAccessControlInfo = () => {
                   },
                 ]}
               >
-                <Select options={roles.map(({_id,name})=>({label:name,value:_id}))} loading={isPending} />
+                <Select options={roles.map(({_id,name}: any)=>({label:name,value:_id}))} loading={isPending} />
               </Form.Item>
             </Col>
           </Row>

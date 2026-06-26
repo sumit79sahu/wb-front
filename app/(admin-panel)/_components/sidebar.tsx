@@ -4,7 +4,7 @@ import {
   IconLayoutSidebarLeftCollapse,
   IconX,
 } from "@tabler/icons-react";
-import { Button, Drawer, Flex } from "antd";
+import { Button, Drawer, Flex, Tooltip } from "antd";
 import { Activity, Dispatch, SetStateAction, useState } from "react";
 import logo from "@/public/logo.png";
 import Image from "next/image";
@@ -29,8 +29,8 @@ const Sidebar = ({
   return (
     <>
       <div
-        className={`border-r border-gray-300 hidden md:block  h-[100svh] sticky bottom-0 top-0   ${
-          collapsed ? "!min-w-[80px]" : "!min-w-[250px]"
+        className={`border-r border-gray-300 hidden md:block h-[100svh] sticky bottom-0 top-0 transition-all duration-300 ease-in-out ${
+          collapsed ? "w-[80px] !min-w-[80px]" : "w-[250px] !min-w-[250px]"
         }`}
       >
         <Flex
@@ -50,6 +50,7 @@ const Sidebar = ({
           <Activity mode={collapsed ? "hidden" : "visible"}>
             <Button
               onClick={expandFn}
+              aria-label="Collapse sidebar"
               icon={
                 <IconLayoutSidebarLeftCollapse
                   size={22}
@@ -57,7 +58,7 @@ const Sidebar = ({
                   className="!mt-[4px]"
                 />
               }
-              className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none"
+              className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none focus-visible:ring-2 focus-visible:ring-[#0096FF] outline-none transition-all"
             />
           </Activity>
         </Flex>
@@ -82,7 +83,9 @@ const Sidebar = ({
             <Button
               icon={<IconX className="mt-[5px]" size={22} color="#00033DCC" />}
               type="text"
+              aria-label="Close sidebar"
               onClick={() => setOpen(false)}
+              className="focus-visible:ring-2 focus-visible:ring-[#0096FF] outline-none transition-all"
             />
           </Flex>
         }
@@ -95,6 +98,14 @@ const Sidebar = ({
 
 export default Sidebar;
 
+interface MenuItem {
+  label: string;
+  key: string;
+  children?: { label: string; key: string; path: string; permission: string }[];
+  permissions: string[];
+  path?: string;
+}
+
 const SidebarItem = ({
   collapsed,
   drawer = false,
@@ -102,48 +113,53 @@ const SidebarItem = ({
   collapsed: boolean;
   drawer: boolean;
 }) => {
-  const [subMenu, setSubMenu] = useState(null);
+  const [subMenu, setSubMenu] = useState<string | null>(null);
   const { user } = useAppSelector((store) => store.user);
   return (
     <Flex className="!px-[10px] !py-[30px] " gap={2} vertical>
-      {MENU.map(({ label, key, children, permissions }) => {
+      {(MENU as MenuItem[]).map(({ label, key, children, permissions, path }) => {
         if (children && children.length) {
           return (
             <React.Fragment key={key}>
-              {permissions.some((item) => user?.permissions?.includes(item)) ? (
+              {permissions.some((item: string) => (user as any)?.permissions?.includes(item)) ? (
                 <React.Fragment>
-                  <button
-                    key={key}
-                    onClick={() =>
-                      setSubMenu((pre) => {
-                        if (pre === label) return null;
-                        return label;
-                      })
-                    }
-                    className={`!flex items-center justify-between w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
-                      collapsed && !drawer
-                        ? "justify-center"
-                        : "pl-[13px] pr-[15px]"
-                    } py-[10px]`}
+                  <Tooltip
+                    title={collapsed && !drawer ? label : ""}
+                    placement="right"
                   >
-                    <Flex gap={10}>
-                      {MENU_ICON[label]}
-                      {collapsed && !drawer ? "" : label}
-                    </Flex>
-                    {collapsed && !drawer ? (
-                      ""
-                    ) : subMenu === label ? (
-                      <IconChevronUp size={16} className="mt-[2px]" />
-                    ) : (
-                      <IconChevronDown size={16} className="mt-[2px]" />
-                    )}
-                  </button>
+                    <button
+                      key={key}
+                      onClick={() =>
+                        setSubMenu((pre) => {
+                          if (pre === label) return null;
+                          return label;
+                        })
+                      }
+                      className={`!flex items-center justify-between w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] focus-visible:ring-2 focus-visible:ring-[#0096FF] outline-none transition-all ${
+                        collapsed && !drawer
+                          ? "justify-center"
+                          : "pl-[13px] pr-[15px]"
+                      } py-[10px]`}
+                    >
+                      <Flex gap={10}>
+                        {(MENU_ICON as any)[label]}
+                        {collapsed && !drawer ? "" : label}
+                      </Flex>
+                      {collapsed && !drawer ? (
+                        ""
+                      ) : subMenu === label ? (
+                        <IconChevronUp size={16} className="mt-[2px]" />
+                      ) : (
+                        <IconChevronDown size={16} className="mt-[2px]" />
+                      )}
+                    </button>
+                  </Tooltip>
                   <Activity mode={subMenu === label ? "visible" : "hidden"}>
                     {collapsed && !drawer ? (
                       <div className="relative" key={key}>
                         <div className="absolute top-[-40px] left-full ml-5 px-[2px] py-[2px] w-36 bg-white rounded-md shadow-lg  font-medium  z-50">
-                          {children.map(({ label, key, path, permission }) => (
-                            <AuthChecker permission={permission} key={key}>
+                          {children.map(({ label, key, path }: any) => (
+                            <AuthChecker permission={(user as any)?.permissions} key={key}>
                               <button
                                 className="w-full text-left px-3 py-[5px] text-sm hover:!bg-[#136ae317] rounded-md"
                                 onClick={() => redirect(path)}
@@ -180,16 +196,21 @@ const SidebarItem = ({
           );
         }
         return (
-          <AuthChecker key={label} permission={permissions}>
-            <button
-              className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
-                collapsed && !drawer ? "justify-center" : "px-[13px]"
-              } py-[10px]`}
-              onClick={() => redirect(path)}
+          <AuthChecker key={label} permission={permissions[0]}>
+            <Tooltip
+              title={collapsed && !drawer ? label : ""}
+              placement="right"
             >
-              {MENU_ICON[label]}
-              {collapsed && !drawer ? "" : label}
-            </button>
+              <button
+                className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] focus-visible:ring-2 focus-visible:ring-[#0096FF] outline-none transition-all ${
+                  collapsed && !drawer ? "justify-center" : "px-[13px]"
+                } py-[10px]`}
+                onClick={() => redirect(path!)}
+              >
+                {(MENU_ICON as any)[label]}
+                {collapsed && !drawer ? "" : label}
+              </button>
+            </Tooltip>
           </AuthChecker>
         );
       })}
