@@ -1,0 +1,3 @@
+## 2026-06-26 - Sidebar micro-UX and accessibility polish
+**Learning:** Collapsed sidebars with icon-only buttons require tooltips to maintain visual clarity for users. Smooth transitions for width changes enhance the "delightful" feel of the UI. Keyboard accessibility is often overlooked in custom button components, requiring explicit focus-visible rings. Resolving pre-existing build/lint errors is often necessary in strict TypeScript/Next.js environments to verify even small UI changes.
+**Action:** Always wrap icon-only buttons in Tooltips when in collapsed states; use 'aria-label' for clear screen reader feedback; apply focus-visible styles to all interactive elements; use 'Suspense' for Client Components using 'useSearchParams' to prevent prerendering failures.
