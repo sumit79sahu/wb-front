@@ -6,7 +6,7 @@ import { startTransition, useActionState, useEffect, useState } from "react";
 import { getRequest } from "@/utils/request";
 import { ENDPOINTS } from "@/constants/endpoints";
 import AuthChecker from "@/utils/authchecker";
-import { permissions } from "@/constants/permissions";
+import { permissions as PERMISSIONS } from "@/constants/permissions";
 const AccessControl = () => {
   const [add, setAdd] = useState(false);
   const [edit, setEdit] = useState<string | null>(null);
@@ -40,7 +40,7 @@ const AccessControl = () => {
 
   
   return (
-    <AuthChecker permission={permissions["access control"].view}>
+    <AuthChecker permission={PERMISSIONS["access control"].view}>
     <Flex vertical gap={20}>
       <h3 className="text-3xl font-medium !text-[var(--text-primary)]">
         Access Control
