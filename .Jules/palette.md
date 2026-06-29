@@ -1,0 +1,3 @@
+## 2025-05-15 - Sidebar Accessibility and Visual Polish
+**Learning:** Collapsed sidebars with icon-only navigation require Tooltips for clarity and aria-labels for screen readers. Smooth transitions between widths (e.g., 80px to 250px) improve the perceived quality of the interface. Next.js static generation requires `Suspense` for components using `useSearchParams`.
+**Action:** Always include Tooltips and aria-labels for icon-only buttons. Use Tailwind's `transition-all` with explicit `w-` and `min-w-` classes for smooth layout animations. Ensure build stability by resolving implicit `any` types and wrapping search-param-dependent components in `Suspense`.
