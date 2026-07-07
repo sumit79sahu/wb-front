@@ -29,8 +29,8 @@ const Sidebar = ({
   return (
     <>
       <div
-        className={`border-r border-gray-300 hidden md:block  h-[100svh] sticky bottom-0 top-0   ${
-          collapsed ? "!min-w-[80px]" : "!min-w-[250px]"
+        className={`border-r border-gray-300 hidden md:block h-[100svh] sticky bottom-0 top-0 transition-all duration-300 ease-in-out overflow-x-hidden ${
+          collapsed ? "w-[80px] !min-w-[80px]" : "w-[250px] !min-w-[250px]"
         }`}
       >
         <Flex
@@ -38,27 +38,30 @@ const Sidebar = ({
           justify={collapsed ? "center" : "space-between"}
           className={`!py-[6.2px] ${
             collapsed ? "" : "!px-[20px]"
-          } border-b border-gray-300`}
+          } border-b border-gray-300 whitespace-nowrap`}
         >
           <Image
             src={logo}
             alt="logo"
             width={60}
             height={60}
-            className="!px-[5px]"
+            className="!px-[5px] shrink-0"
           />
           <Activity mode={collapsed ? "hidden" : "visible"}>
-            <Button
-              onClick={expandFn}
-              icon={
-                <IconLayoutSidebarLeftCollapse
-                  size={22}
-                  color="#0096FF"
-                  className="!mt-[4px]"
-                />
-              }
-              className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none"
-            />
+            <div className="shrink-0">
+              <Button
+                onClick={expandFn}
+                aria-label="Collapse sidebar"
+                icon={
+                  <IconLayoutSidebarLeftCollapse
+                    size={22}
+                    color="#0096FF"
+                    className="!mt-[4px]"
+                  />
+                }
+                className="!rounded-full !bg-[#136ae317] !p-[18px] !border-none focus-visible:ring-2 focus-visible:ring-[#0096FF] outline-none transition-all"
+              />
+            </div>
           </Activity>
         </Flex>
         <SidebarItem collapsed={collapsed} drawer={false} />
@@ -102,15 +105,15 @@ const SidebarItem = ({
   collapsed: boolean;
   drawer: boolean;
 }) => {
-  const [subMenu, setSubMenu] = useState(null);
+  const [subMenu, setSubMenu] = useState<string | null>(null);
   const { user } = useAppSelector((store) => store.user);
   return (
     <Flex className="!px-[10px] !py-[30px] " gap={2} vertical>
-      {MENU.map(({ label, key, children, permissions }) => {
+      {MENU.map(({ label, key, children, permissions, path }: { label: string; key: string; children?: { label: string; key: string; path: string; permission: string }[]; permissions: string[]; path?: string }) => {
         if (children && children.length) {
           return (
             <React.Fragment key={key}>
-              {permissions.some((item) => user?.permissions?.includes(item)) ? (
+              {permissions.some((item: string) => (user as any)?.permissions?.includes(item)) ? (
                 <React.Fragment>
                   <button
                     key={key}
@@ -127,8 +130,10 @@ const SidebarItem = ({
                     } py-[10px]`}
                   >
                     <Flex gap={10}>
-                      {MENU_ICON[label]}
-                      {collapsed && !drawer ? "" : label}
+                      {(MENU_ICON as any)[label]}
+                      <span className="whitespace-nowrap">
+                        {collapsed && !drawer ? "" : label}
+                      </span>
                     </Flex>
                     {collapsed && !drawer ? (
                       ""
@@ -142,11 +147,11 @@ const SidebarItem = ({
                     {collapsed && !drawer ? (
                       <div className="relative" key={key}>
                         <div className="absolute top-[-40px] left-full ml-5 px-[2px] py-[2px] w-36 bg-white rounded-md shadow-lg  font-medium  z-50">
-                          {children.map(({ label, key, path, permission }) => (
+                          {children.map(({ label, key, path, permission }: any) => (
                             <AuthChecker permission={permission} key={key}>
                               <button
                                 className="w-full text-left px-3 py-[5px] text-sm hover:!bg-[#136ae317] rounded-md"
-                                onClick={() => redirect(path)}
+                                onClick={() => redirect(path as string)}
                               >
                                 {label}
                               </button>
@@ -155,10 +160,10 @@ const SidebarItem = ({
                         </div>
                       </div>
                     ) : (
-                      children.map(({ label, key, path, permission }) => (
+                      children.map(({ label, key, path, permission }: any) => (
                         <AuthChecker key={key} permission={permission}>
                           <button
-                            onClick={() => redirect(path)}
+                            onClick={() => redirect(path as string)}
                             className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
                               collapsed && !drawer
                                 ? "justify-center"
@@ -185,10 +190,12 @@ const SidebarItem = ({
               className={`!flex items-center w-full text-[#00033DCC] gap-[10px] rounded-md text-sm font-medium hover:bg-[#136ae317] hover:text-[#0096FF] ${
                 collapsed && !drawer ? "justify-center" : "px-[13px]"
               } py-[10px]`}
-              onClick={() => redirect(path)}
+              onClick={() => redirect(path as string)}
             >
-              {MENU_ICON[label]}
-              {collapsed && !drawer ? "" : label}
+              {(MENU_ICON as any)[label]}
+              <span className="whitespace-nowrap">
+                {collapsed && !drawer ? "" : label}
+              </span>
             </button>
           </AuthChecker>
         );

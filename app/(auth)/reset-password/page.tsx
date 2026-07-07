@@ -7,7 +7,9 @@ import { redirect, useSearchParams } from "next/navigation";
 import { ENDPOINTS } from "@/constants/endpoints";
 import Image from "next/image";
 import logo from "@/public/logo.png";
-const ResetPassword = () => {
+import { Suspense } from "react";
+
+const ResetPasswordContent = () => {
   const search = useSearchParams();
   const [, resetPassword, isLoading] = useActionState(
     async (
@@ -83,5 +85,13 @@ const ResetPassword = () => {
     </>
   );
 };
+
+const ResetPassword = () => {
+  return (
+    <Suspense fallback={<Spin size="large" className="w-full flex justify-center py-10" />}>
+      <ResetPasswordContent />
+    </Suspense>
+  );
+}
 
 export default ResetPassword;
