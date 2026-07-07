@@ -59,7 +59,7 @@ const NavbarDropdown = () => {
           size={"default"}
           className="!mt-[5px] !mb-[6px]"
         >
-          {user?.first_name.charAt(0)?.toUpperCase()}
+          {(user as any)?.first_name?.charAt(0)?.toUpperCase()}
         </Avatar>
         <IconSettings size={24} color="#0096FF" />
       </Flex>
